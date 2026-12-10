@@ -1742,6 +1742,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../warptools/tomogram_reconstruction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tomogram Reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../warptools/tomogram_denoising/" class="md-nav__link">
         
   
@@ -2338,8 +2366,11 @@ to replace them, please delete the volumes manually from the <em>reconstruction<
 <li><strong>Invert contrast</strong>: Multiply the input data by -1 to invert the contrast. Following
   standard conventions, black particles from cryo data will become white if this is
   enabled.</li>
-<li><strong>Normalize input images</strong>: The scaled tilt images will be normalized to mean = 0,
-  standard deviation = 1 prior to reconstruction.</li>
+<li><strong>Normalize input images</strong>: Each scaled tilt image is converted to contrast, I/Ī − 1,
+  prior to reconstruction, and one factor per tilt series brings the RMS standard
+  deviation of its tilts to 1. The averages must be proportional to electron counts,
+  without an offset or high-pass. See <a href="../../warptools/tomogram_reconstruction/">Tomogram
+  Reconstruction</a> for the reconstruction itself.</li>
 <li><strong>Also produce deconvolved version</strong>: In addition to the normal reconstruction, a
   deconvolved version will be made and stored in the <em>reconstruction/deconv</em> subfolder.
   The visual effect is <a href="https://github.com/dtegunov/tom_deconv">depicted here</a>. Please
