@@ -2248,7 +2248,9 @@
 
 
 <h1 id="micrograph-blob-picker-warpworker2-only">Micrograph blob picker (WarpWorker2 only)</h1>
-<p>Queue a worker command with:</p>
+<p>For a movie average or denoised micrograph, divide each diameter in Å by
+twice the pixel size of <strong>that micrograph</strong> in Å/px. For example, a ring with
+outer diameter 180 Å and inner diameter 90 Å at 3 Å/px uses these radii.</p>
 <div class="highlight"><pre><span></span><code><span class="n">WorkerCommands</span><span class="p">.</span><span class="n">MicrographPickBlobs</span><span class="p">(</span>
 <span class="w">    </span><span class="n">path</span><span class="p">:</span><span class="w"> </span><span class="s">"/data/micrographs/mic.mrc"</span><span class="p">,</span>
 <span class="w">    </span><span class="n">radius</span><span class="p">:</span><span class="w"> </span><span class="mf">30f</span><span class="p">,</span>
@@ -2256,10 +2258,12 @@
 <span class="w">    </span><span class="n">minimumSeparation</span><span class="p">:</span><span class="w"> </span><span class="mf">60f</span><span class="p">);</span><span class="w">    </span><span class="c1">// optional; defaults to 2 * radius</span>
 </code></pre></div>
 <p>The wire command is <code>MicrographPickBlobs</code>, with content <code>(string path,
-float radius, float innerRadius, float minimumSeparation)</code>. The handler also
-accepts omitted trailing arguments. It loads the micrograph directly, so no
+float radius, float innerRadius, float minimumSeparation, string junkMaskPath,
+float junkDistance)</code>. The command builder supplies defaults for optional
+arguments. The worker loads the micrograph directly, so no
 <code>LoadStack</code> init command is needed. There is no WarpTools verb for this command.</p>
-<p>All distances are in <strong>input micrograph pixels</strong>. The input must be a real,
+<p>All command distances are in <strong>input micrograph pixels</strong>. Separation and
+clearance from a junk mask use the outer radius for both templates. The input must be a real,
 finite, single-plane micrograph. Radius must be positive, inner radius must be
 in <code>[0, radius)</code>, and separation must be positive. A ring must contain at least
 one sampled pixel. Intensities should have dark particles on a lighter background.</p>
